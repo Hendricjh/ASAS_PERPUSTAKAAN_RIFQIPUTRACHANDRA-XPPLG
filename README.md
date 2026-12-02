@@ -29,29 +29,6 @@ Use case diagram di bawah ini menggambarkan fungsionalitas aktor (Admin/Pustakaw
 ## 🔄 Flowchart Alur Program (Java Console Loop)
 Alur kerja program menggunakan perulangan `do-while` dan percabangan `switch-case` untuk navigasi menu utama hingga pengguna memilih opsi keluar.
 
-```mermaid
-flowchart TD
-    Start([Mulai Program]) --> Init[Inisialisasi Objek Perpustakaan & Array 15 Slot]
-    Init --> Menu{Tampil Menu Utama}
-    
-    Menu -->|1. Lihat Buku| Op1[Jalankan method lihatBuku()] --> Jeda1[Jeda Enter] --> Menu
-    Menu -->|2. Tambah Buku| Op2{Cek total < 15?}
-    
-    Op2 -->|Ya| InputAdd[Input Judul & Stok Baru] --> Inc[total++] --> Jeda2[Jeda Enter] --> Menu
-    Op2 -->|Tidak| ErrFull[Cetak: Rak Penuh!] --> Jeda2
-    
-    Menu -->|3. Pinjam Buku| Op3[Pilih No Buku & Jumlah Pinjam] --> ChkStock{jml <= stok?}
-    ChkStock -->|Ya| Borrow[stok = stok - jml] --> Jeda3[Jeda Enter] --> Menu
-    ChkStock -->|Tidak| ErrStock[Cetak: Stok Kurang / Salah!] --> Jeda3
-    
-    Menu -->|4. Kembalikan Buku| Op4[Pilih No Buku & Jumlah Kembali] --> Return[stok = stok + jml] --> Jeda4[Jeda Enter] --> Menu
-    
-    Menu -->|5. Keluar| End([Program Selesai])
-    
-    Menu -->|Pilihan Lain| ErrMenu[Cetak: Salah Pilih Menu!] --> Jeda5[Jeda Enter] --> Menu
-```
-
----
 
 # 🎨 Rancangan UI / UX (Archival & Tactile Library)
 Antarmuka visual dirancang dengan pendekatan *Editorial & Tactile Library* yang merefleksikan estetika arsip modern:
