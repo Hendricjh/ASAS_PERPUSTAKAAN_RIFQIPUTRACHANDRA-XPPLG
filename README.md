@@ -19,14 +19,6 @@
 ## 🗂️ Use Case Diagram & Deskripsi
 Use case diagram di bawah ini menggambarkan fungsionalitas aktor (Admin/Pustakawan) dalam berinteraksi dengan sistem perpustakaan.
 
-```mermaid
-graph TD
-    A[Admin / Pustakawan] -->|1. Lihat Buku| B(Menampilkan Katalog & Stok Rak)
-    A -->|2. Tambah Buku| C(Validasi Kapasitas total < 15 & Input Data)
-    A -->|3. Pinjam Buku| D(Pilih Nomor, Kurangi Stok Berdasarkan Validasi)
-    A -->|4. Kembalikan Buku| E(Pilih Nomor, Tambah Stok ke Rak)
-    A -->|5. Keluar Sesi| F(Tutup Program & Rekapitulasi Sesi)
-```
 
 ### Aktor & Interaksi:
 1. **Admin / Pustakawan**: Pengguna utama yang memiliki hak akses penuh untuk menjalankan menu konsol Java.
