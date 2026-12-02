@@ -1,7 +1,5 @@
 # ASAS_PERPUSTAKAAN_RIFQIPUTRACHANDRA-XPPLG
-# PustakaKita — Aplikasi Manajemen Perpustakaan Berbasis Java
-
-Repositori ini berisi dokumentasi resmi dan kode sumber untuk **Aplikasi Manajemen Perpustakaan** berbasis konsol Java yang dirancang dengan standar arsitektur profesional dan antarmuka UI/UX modern (*Archival & Earthy Library Aesthetic*).
+# PustakaKita — Perpustakaan Berbasis Java
 
 ---
 
