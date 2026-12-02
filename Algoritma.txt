@@ -1,0 +1,10 @@
+1. Inisialisasi: Program mendeklarasikan array buku (kapasitas 15), array stok, variabel total (bernilai 5), serta menyiapkan objek Scanner untuk menerima masukan pengguna.
+2. Mulai Program: Program dijalankan dari fungsi utama (main) dan membuat objek dari kelas Perpustakaan.
+3. Tampilkan Menu: Program menampilkan pilihan menu utama kepada pengguna (1. Lihat Buku, 2. Tambah Buku, 3. Pinjam Buku, 4. Kembalikan Buku, 5. Keluar) menggunakan perulangan do-while.
+4. Input Pilihan: Pengguna memasukkan angka pilihan menu yang diinginkan (pilih).
+5. Percabangan Menu: Program mengecek nilai pilih menggunakan struktur switch-case untuk menentukan aksi selanjutnya.
+6. Menu 1 (Lihat Buku): Jika memilih 1, program menjalankan prosedur lihatBuku() untuk menampilkan daftar seluruh buku beserta stoknya, lalu menahan layar dengan jedaEnter().
+7. Menu 2 (Tambah Buku): Jika memilih 2, program mengecek apakah kapasitas total < 15. Jika ya, pengguna memasukkan judul dan stok buku baru lalu variabel total bertambah satu; jika tidak, muncul pesan "Rak penuh!".
+8. Menu 3 & 4 (Pinjam/Kembalikan Buku): Jika memilih 3 atau 4, program memproses transaksi peminjaman atau pengembalian buku dengan memvalidasi nomor buku dan jumlah stok yang diubah (stok = stok ± jumlah).
+9. Menu 5 & Validasi: Jika memilih 5, program menampilkan pesan "Program selesai." dan berhenti. Jika memilih selain angka 1–5, program menampilkan pesan "Salah pilih menu!".
+10. Pengulangan / Selesai: Selama pilihan pengguna bukan angka 5 (pilih != 5), program akan terus berulang kembali ke langkah ke-3 (menampilkan menu utama).
