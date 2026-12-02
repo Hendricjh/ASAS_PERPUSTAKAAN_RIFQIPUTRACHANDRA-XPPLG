@@ -1,0 +1,127 @@
+// 1. Inisialisasi Variabel & Objek
+VAR
+    buku : ARRAY [0..14] OF STRING   // Array judul buku (kapasitas 15)
+    stok : ARRAY [0..14] OF INTEGER  // Array stok buku
+    total : INTEGER := 5             // Jumlah buku awal
+    pilih : INTEGER                  // Pilihan menu pengguna
+
+// Prosedur jeda layar
+PROCEDURE jedaEnter()
+    PRINT "Tekan Enter untuk melanjutkan..."
+    WAIT_FOR_ENTER()
+END_PROCEDURE
+
+// Prosedur Lihat Buku (Menu 1)
+PROCEDURE lihatBuku()
+    PRINT "--- DAFTAR BUKU ---"
+    FOR i FROM 0 TO total - 1 DO
+        PRINT (i + 1) & ". " & buku[i] & " (Stok: " & stok[i] & ")"
+    END_FOR
+END_PROCEDURE
+
+// Prosedur Pinjam Buku (Menu 3)
+PROCEDURE pinjamBuku()
+    VAR no, jml : INTEGER
+    lihatBuku()
+    PRINT "Masukkan nomor buku yang ingin dipinjam: "
+    INPUT no
+    
+    IF (no >= 1 AND no <= total) THEN
+        PRINT "Masukkan jumlah buku yang ingin dipinjam: "
+        INPUT jml
+        IF (jml > 0 AND jml <= stok[no - 1]) THEN
+            stok[no - 1] := stok[no - 1] - jml
+            PRINT "Buku berhasil dipinjam."
+        ELSE
+            PRINT "Stok kurang atau jumlah salah!"
+        END_IF
+    ELSE
+        PRINT "Nomor buku tidak valid."
+    END_IF
+END_PROCEDURE
+
+// Prosedur Kembalikan Buku (Menu 4)
+PROCEDURE kembaliBuku()
+    VAR no, jml : INTEGER
+    lihatBuku()
+    PRINT "Masukkan nomor buku yang ingin dikembalikan: "
+    INPUT no
+    
+    IF (no >= 1 AND no <= total) THEN
+        PRINT "Masukkan jumlah buku yang dikembalikan: "
+        INPUT jml
+        IF (jml > 0) THEN
+            stok[no - 1] := stok[no - 1] + jml
+            PRINT "Buku berhasil dikembalikan."
+        ELSE
+            PRINT "Jumlah tidak valid."
+        END_IF
+    ELSE
+        PRINT "Nomor buku tidak valid."
+    END_IF
+END_PROCEDURE
+
+// 2. Mulai Program (Fungsi Utama)
+START
+    // 3 - 10. Perulangan Do-While Menu Utama
+    DO
+        PRINT "=== MENU UTAMA PERPUSTAKAAN ==="
+        PRINT "1. Lihat Buku"
+        PRINT "2. Tambah Buku"
+        PRINT "3. Pinjam Buku"
+        PRINT "4. Kembalikan Buku"
+        PRINT "5. Keluar"
+        
+        // 4. Input Pilihan Menu
+        PRINT "Pilih menu (1-5): "
+        INPUT pilih
+        
+        // 5. Percabangan Menu (Switch-Case)
+        SWITCH (pilih)
+            // 6. Menu 1: Lihat Buku
+            CASE 1:
+                lihatBuku()
+                jedaEnter()
+                BREAK
+                
+            // 7. Menu 2: Tambah Buku
+            CASE 2:
+                IF (total < 15) THEN
+                    PRINT "Masukkan judul buku baru: "
+                    INPUT buku[total]
+                    PRINT "Masukkan jumlah stok: "
+                    INPUT stok[total]
+                    total := total + 1
+                    PRINT "Buku berhasil ditambah!"
+                ELSE
+                    PRINT "Rak penuh!"
+                END_IF
+                jedaEnter()
+                BREAK
+                
+            // 8. Menu 3 & 4: Pinjam / Kembalikan Buku
+            CASE 3:
+                pinjamBuku()
+                jedaEnter()
+                BREAK
+                
+            CASE 4:
+                kembaliBuku()
+                jedaEnter()
+                BREAK
+                
+            // 9. Menu 5 & Validasi Pilihan Salah
+            CASE 5:
+                PRINT "Program selesai."
+                BREAK
+                
+            DEFAULT:
+                PRINT "Salah pilih menu!"
+                jedaEnter()
+                BREAK
+        END_SWITCH
+        
+    // 10. Pengulangan selama pilihan bukan 5
+    WHILE (pilih != 5)
+    
+END_PROGRAM
